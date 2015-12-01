@@ -17,9 +17,7 @@ BT’s can also allow for expansion transparently by attaching root nodes to sub
 # **Leaf Tasks**
 
 Leaf tasks are those that give AI life. Leaf tasks are the part of the BT that holds the operation part of the code, in which something is done. Whether that’s asking a question in the form of a condition, or causing the AI to perform an action. An example of a small tree holding a root task of “patrol” with two basic leaf tasks, one condition and one action, can be seen below.
-
-		Patrol Perimeter
-Enemy within range?	Move to wall’s edge
+![](http://i.imgur.com/GYtJaSJ.png)
 
 Each leaf task, that can be seen above, holds its own status that it returned to the parent node upon completion. These statuses are either a FAIL, SUCCESS, or RUNNING status. After completion of a leaf task, and if the node returns either a fail or success status, the parent will then decide how/what to do with that node. If the node returns a running status, the next time the parent of that particular node tries to run through its leaf nodes again, it will start with that particular node, which has another chance to return one of the three statuses. 
 
@@ -36,18 +34,14 @@ Composite tasks are the aspect of the BT that decides in what way the BT will pr
 A sequence is the easiest to understand of the composite tasks, in my opinion at least. You move in a predefined order from one node to another, usually going either left to right or right to left. The sequence task goes from one child to another as long as a child node doesn't return a fail status. 
 
 If a fail status is ever returned, then the sequence automatically stops moving through its children nodes and returns a fail. If the sequence successfully goes through all its children, then a success status is returned and it starts the process again. Looking at the example below, we can see that the sequence labeled in blue chooses to move through its leaf tasks in a set order that makes sure to hit each task in the same fashion every time the process is run.
-
-Insert info graphic – blue sequence task
+![](http://i.imgur.com/Ssa9zn6.gif)
 
 Sequences are one of the more common composite tasks, since they make sure to hit every node that’s attached to them. The reason why this can get complex is that if one of the child nodes to the sequence node is another sequence node, or some other composite task, then the AI at hand will have to perform additional operations with every cycle.
 
 **Selector**
 
 A selector is a composite task that can define an order to the nodes in any fashion. Now this can mean the nodes are randomly selected, of the nodes are selected in a certain order. Below are three orders that can shed some light on this style of choosing.
-
-Selector			selector				Selector
-1	2	3		2	3	1		?	?	?
-
+![](http://i.imgur.com/a7M1CHi.gif) ![](http://i.imgur.com/RDkyEs5.gif) ![](http://i.imgur.com/X1SRZx0.png)
 But that’s only half of why selectors are a main composite task to look at. Selectors will run through their children nodes until a success status is reached. If a selector’s leaf tasks keep failing, it will keep running until it runs out of children. This is the opposite of sequences that will stop as soon as a fail is reached, but will run as long as a success is met. 
 
 Now, when would something like this be useful, well here’s an example: say an enemy AI is losing a fight, and it needs to heal before it can continue, you can run through the selector until a possible solution can be found; solutions such as flee from the area, use a potion of some sort, hide and recover health over time, or some other measure. The selector will continue running until the best possible solution can be found. And once it’s found it will immediately stop and choose said solution.
@@ -72,14 +66,24 @@ _Now for a few examples of Behavior Trees:_
 
 Listed below I have an example of a sequence styled BT that moves through its nodes from left to right. When the conditional tasks are reached, the tree goes down another level, giving the tree more of a robust appearance.
 
-Move
-Fall until hit object	Enemy		Roll Left	Roll Right
-Explode		Enemy		Enemy
-Explode		Explode
+![](http://i.imgur.com/kbIYZpn.png)
 
 From here I have a small BT with two child nodes. This BT uses a sequence style that goes back and forth between the children until the enemy AI is killed off. For this I use a switch statement to represent the composite task. From the switch I have two cases, and a default case that’s only called if the switch fails for some reason. The two children have the following actions, fallDown, and rollLeft. The action fallDown, makes the enemy fall from the sky until it collides with a wall, the ground, or the enemy, if this happens the fallDown stops running and returns a fail which switches the task to rollLeft, which makes the enemy roll left until it either hits an enemy or can be affected by gravity again, allowing it to fallDown. If one of these options happen, the enemy returns a fail and the node switches back to fallDown.
 
-Insert code image here
+            switch(currentState) //Behavior Tree - Back and Forth
+			{
+				case 1:
+					if (!fallDown())
+						currentState = 2;
+					break;
+				case 2:
+					if (!rollLeft())
+						currentState = 1;
+					break;
+				default:
+					currentState = 1;
+					break;
+			}
 
 # **Final Words**
 
@@ -87,4 +91,4 @@ Because of the versatility of this AI process, you can use it for virtually any 
 
 # **References and Mentions**
 
-To better understand Behavior Trees, I used the following articles by user [Byte56](http://gamedev.stackexchange.com/users/7191/byte56) on http://gamedev.stackexchange.com/questions/51693/decision-tree-vs-behavior-tree, team [libgdx](https://libgdx.badlogicgames.com/)’s article on https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees, and user [Chris Simpson](http://www.gamasutra.com/blogs/author/ChrisSimpson/941104/)’s article on http://www.gamasutra.com/blogs/ChrisSimpson/20140717/221339/Behavior_trees_for_AI_How_they_work.php. Each post helped to further more knowledge about Behavior Trees as a whole, with each article containing pieces of information that I collected and put together to form this one idea of just what Behavior Trees are.
+To better understand Behavior Trees, I used the following articles by user [Byte56](http://gamedev.stackexchange.com/users/7191/byte56) on http://gamedev.stackexchange.com/questions/51693/decision-tree-vs-behavior-tree, team [libgdx](https://libgdx.badlogicgames.com/)’s article on https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees, and user [Chris Simpson](http://www.gamasutra.com/blogs/author/ChrisSimpson/941104/)’s article on http://www.gamasutra.com/blogs/ChrisSimpson/20140717/221339/Behavior_trees_for_AI_How_they_work.php. Each post helped to further more knowledge about Behavior Trees as a whole, with each article containing pieces of information that I collected and put together to form this one idea of just what Behavior Trees are. Website used to make GIFs http://gifmaker.me/
