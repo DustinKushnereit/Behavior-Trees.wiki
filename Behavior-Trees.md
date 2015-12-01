@@ -42,6 +42,7 @@ Sequences are one of the more common composite tasks, since they make sure to hi
 
 A selector is a composite task that can define an order to the nodes in any fashion. Now this can mean the nodes are randomly selected, of the nodes are selected in a certain order. Below are three orders that can shed some light on this style of choosing.
 ![](http://i.imgur.com/a7M1CHi.gif) ![](http://i.imgur.com/RDkyEs5.gif) ![](http://i.imgur.com/X1SRZx0.png)
+
 But that’s only half of why selectors are a main composite task to look at. Selectors will run through their children nodes until a success status is reached. If a selector’s leaf tasks keep failing, it will keep running until it runs out of children. This is the opposite of sequences that will stop as soon as a fail is reached, but will run as long as a success is met. 
 
 Now, when would something like this be useful, well here’s an example: say an enemy AI is losing a fight, and it needs to heal before it can continue, you can run through the selector until a possible solution can be found; solutions such as flee from the area, use a potion of some sort, hide and recover health over time, or some other measure. The selector will continue running until the best possible solution can be found. And once it’s found it will immediately stop and choose said solution.
