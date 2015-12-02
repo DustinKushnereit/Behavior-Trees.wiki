@@ -86,6 +86,10 @@ From here I have a small BT with two child nodes. This BT uses a sequence style 
 					currentState = 1;
 					break;
 			}
+# **Why Behavior Trees?**
+
+We can see now how Behavior Trees work, but you may still be wondering "why would I choose to use behavior trees?"  Are there game play considerations in answering that question?  Are there platform considerations?
+
 
 # **Final Words**
 
