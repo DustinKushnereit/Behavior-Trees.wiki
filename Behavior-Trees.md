@@ -88,8 +88,15 @@ From here I have a small BT with two child nodes. This BT uses a sequence style 
 			}
 # **Why Behavior Trees?**
 
-We can see now how Behavior Trees work, but you may still be wondering "why would I choose to use behavior trees?"  Are there game play considerations in answering that question?  Are there platform considerations?
+We can see now how Behavior Trees work, but you may still be wondering "why would I choose to use behavior trees?"
 
+There are several reasons why you should consider using Behavior Trees over other types of similar AI techniques. First, Behavior Trees are simple to implement. It's just too easy to choose your own way to create a behavior tree, just look at my code example above. I used a switch statement to make a decision tree. Add in if statements and the tree becomes a clear cut reality. 
+
+Second reason why you should choose Behavior Trees, they're quick. In today's industry, games are all about speedy code that doesn't eat away at a system's memory. Where as a finite state machine is can be slow due to transitions being so heavily interlocked to specific items within the code base; a BT is quick because of the ambiguity that you can give it. 
+
+What I mean by this is, say you want an NPC to run through an area is a certain manner, all the while being on alert for enemies; and if an enemy is found, the NPC starts attacking. Well, if we were using a state machine, the NPC would have to transition from "Searching" to "Wandering" to "Alerted" to "Attacking" (or something of the likeness). Each transition would take time to process, in even a small 2D game. Add a whole engine and 3D world around these transitions, and everything starts slowing down. Who knows how much memory is being consumed in this process as well; the whole scenario can become incredibly inefficient. 
+
+Now, switch out the state machine for a BT, and all those large transitions happen within one area of code. This means that the AI switches from "search and wander" to "attack" faster. There's less pointers eating up chunks of memory and the whole situation is just quicker, because there's less time calling up other files that hold that designated "state".
 
 # **Final Words**
 
